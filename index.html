@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IELTS Speaking Part 1 – Grade 10-ABC</title>
-<meta name="claude:search" content="An IELTS Speaking Part 1 practice page with topic sets of interview questions. Students type their name and class and record one spoken answer per question, which is sent to the teacher's Google Drive. Red header with question cards, timers and playback.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -101,8 +100,7 @@ const TOPICS={
   "Technology":["How often do you use a phone or computer?","What do you mostly use the internet for?","Which app do you use the most? Why?","Do you think children spend too much time on screens?"]
 };
 const MAX=30;
-// Teacher: paste your Apps Script web app URL (ends in /exec) between the quotes.
-const SCRIPT_URL='SCRIPT_URL='https://script.google.com/a/macros/pevkolej.k12.tr/s/AKfycb.../exec';';
+const SCRIPT_URL='https://script.google.com/a/macros/pevkolej.k12.tr/s/AKfycbwXUuBxaxrkOxERNGOLcn7WwumDYV1Td0FVXDR7pgzhq85kF2BjMBYOvCX0UTngJsdV/exec';
 const READY=/^https:\/\/script\.google\.com\/.+\/exec$/.test(SCRIPT_URL);
 const $=s=>document.querySelector(s);
 const sel=$('#topic'),qs=$('#qs'),err=$('#err');
@@ -120,7 +118,7 @@ const isLocked=i=>!!recs[i]||locks.has(lk(i))||serverDone.has(+i+1);
 const card=i=>qs.querySelector(`[data-i="${i}"]`);
 function setSt(i,text,cls){const st=card(i)?.querySelector('.st');if(st){st.className='st '+(cls||'');st.textContent=text}}
 
-if(!READY)showErr('<b>Teacher setup needed:</b> this page is not connected to Google Drive yet. Paste your Apps Script web app URL into <code>SCRIPT_URL</code> near the bottom of the file.');
+if(!READY)showErr('<b>Teacher setup needed:</b> this page is not connected to Google Drive yet.');
 
 function applyLocks(){
   qs.querySelectorAll('.q').forEach(c=>{
